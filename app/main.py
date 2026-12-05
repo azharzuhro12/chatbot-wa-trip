@@ -28,6 +28,16 @@ def verify_admin_api_key(x_api_key: str | None = Header(default=None, alias="X-A
         raise HTTPException(status_code=401, detail="Unauthorized")
 
 
+@app.get("/")
+def root() -> dict[str, str]:
+    return {
+        "service": "Nusantara Trip Travel Assistant",
+        "status": "ok",
+        "docs": "/docs",
+        "health": "/health",
+    }
+
+
 @app.get("/health")
 def health() -> dict[str, Any]:
     return {
